@@ -9,32 +9,30 @@ interface SkillsMatrixCardProps {
 }
 
 const levelStyle: Record<string, string> = {
-  Core: "border-zinc-900/15 bg-zinc-900 text-white dark:border-zinc-100/20 dark:bg-zinc-100 dark:text-zinc-950",
-  Proficient:
-    "border-zinc-200 bg-zinc-100 text-zinc-800 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-200",
-  Familiar:
-    "border-zinc-200 bg-white text-zinc-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400",
+  Core: "border-primary/30 bg-primary/10 text-primary dark:border-primary/35 dark:bg-primary/15 dark:text-blue-300",
+  Proficient: "border-border bg-secondary text-secondary-foreground",
+  Familiar: "border-border bg-background text-muted-foreground",
 };
 
 export function SkillsMatrixCard({ title, categories }: SkillsMatrixCardProps) {
   return (
     <div className="space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
-          <Cpu className="h-3.5 w-3.5" />
-          <span>{title}</span>
+        <div className="flex items-center gap-2 text-xs font-medium text-muted-foreground">
+          <Cpu className="size-3.5 text-primary" />
+          <span className="text-foreground">{title}</span>
         </div>
-        <div className="flex items-center gap-2 text-[10px] text-zinc-500 dark:text-zinc-400">
-          <span className="inline-flex items-center gap-1">
-            <span className="h-2 w-2 rounded-full bg-zinc-900 dark:bg-zinc-100" />
+        <div className="flex items-center gap-3 text-[11px] text-muted-foreground">
+          <span className="inline-flex items-center gap-1.5">
+            <span className="size-2 rounded-full bg-primary" />
             Core
           </span>
-          <span className="inline-flex items-center gap-1">
-            <span className="h-2 w-2 rounded-full bg-zinc-400 dark:bg-zinc-600" />
+          <span className="inline-flex items-center gap-1.5">
+            <span className="size-2 rounded-full bg-secondary-foreground/40" />
             Proficient
           </span>
-          <span className="inline-flex items-center gap-1">
-            <span className="h-2 w-2 rounded-full border border-zinc-400" />
+          <span className="inline-flex items-center gap-1.5">
+            <span className="size-2 rounded-full border border-muted-foreground" />
             Familiar
           </span>
         </div>
@@ -44,12 +42,12 @@ export function SkillsMatrixCard({ title, categories }: SkillsMatrixCardProps) {
         {categories.map((cat) => (
           <div
             key={cat.id}
-            className="rounded-xl border border-zinc-200/90 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900/70"
+            className="rounded-xl border border-border bg-card p-4"
           >
-            <h4 className="text-sm font-semibold text-zinc-900 dark:text-zinc-50">
+            <h4 className="text-sm font-semibold text-foreground">
               {cat.name}
             </h4>
-            <p className="mt-0.5 text-xs text-zinc-500 dark:text-zinc-400">
+            <p className="mt-0.5 text-xs text-muted-foreground">
               {cat.description}
             </p>
             <div className="mt-3 flex flex-wrap gap-1.5">

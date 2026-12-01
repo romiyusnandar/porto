@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, type KeyboardEvent } from "react";
 import { ArrowUp, Square } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
 interface ChatComposerProps {
   value: string;
@@ -38,45 +39,54 @@ export function ChatComposer({
 
   return (
     <div className="mx-auto w-full max-w-3xl">
-      <div className="relative flex items-end gap-2 rounded-2xl border border-zinc-200 bg-white p-2 shadow-sm transition-colors focus-within:border-zinc-400 dark:border-zinc-800 dark:bg-zinc-900 dark:focus-within:border-zinc-600">
+      <div className="relative flex items-end gap-2 rounded-2xl border border-input bg-card p-2 transition-colors focus-within:border-primary/60 focus-within:ring-2 focus-within:ring-ring/20">
         <textarea
           ref={textareaRef}
           rows={1}
           value={value}
           onChange={(e) => onChange(e.target.value)}
           onKeyDown={handleKeyDown}
-          placeholder="Tanya tentang project, pendidikan, sertifikat, pengalaman, atau kontak..."
-          className="max-h-[140px] flex-1 resize-none bg-transparent px-2.5 py-2 text-sm text-zinc-900 placeholder:text-zinc-400 focus:outline-none dark:text-zinc-100 dark:placeholder:text-zinc-500"
+          aria-label="Tulis pertanyaan untuk AI Portfolio Assistant"
+          placeholder="Tanya soal project, pendidikan, skill, atau CV..."
+          className="max-h-[140px] flex-1 resize-none bg-transparent px-2.5 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none"
         />
 
         {isLoading ? (
-          <button
+          <Button
             type="button"
+            size="icon-lg"
+            variant="default"
             onClick={onStop}
-            aria-label="Stop generating"
-            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-zinc-900 text-white transition-colors hover:bg-zinc-700 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-zinc-200"
+            aria-label="Hentikan jawaban"
+            className="rounded-xl"
           >
-            <Square className="h-3.5 w-3.5 fill-current" />
-          </button>
+            <Square className="size-3.5 fill-current" />
+          </Button>
         ) : (
-          <button
+          <Button
             type="button"
+            size="icon-lg"
+            variant="default"
             onClick={onSubmit}
             disabled={!value.trim()}
-            aria-label="Kirim pesan"
-            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-zinc-900 text-white transition-all hover:bg-zinc-700 disabled:cursor-not-allowed disabled:opacity-35 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-zinc-200"
+            aria-label="Kirim pertanyaan"
+            className="rounded-xl"
           >
-            <ArrowUp className="h-4 w-4" />
-          </button>
+            <ArrowUp className="size-4" />
+          </Button>
         )}
       </div>
 
-      <p className="mt-2 text-center text-[11px] text-zinc-400 dark:text-zinc-500">
-        AI Agent menjawab langsung dari data portofolio terverifikasi · Tekan{" "}
-        <kbd className="rounded border border-zinc-200 px-1 py-0.5 font-mono text-[10px] dark:border-zinc-800">
-          Enter
-        </kbd>{" "}
-        untuk kirim
+      <p className="mt-2 text-center text-[11px] text-muted-foreground">
+        Jawaban diambil langsung dari data portofolio terverifikasi.
+        <span className="hidden sm:inline">
+          {" "}
+          Tekan{" "}
+          <kbd className="rounded border border-border bg-card px-1.5 py-0.5 font-mono text-[10px] text-foreground">
+            Enter
+          </kbd>{" "}
+          untuk kirim.
+        </span>
       </p>
     </div>
   );

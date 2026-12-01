@@ -1,9 +1,22 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Menu, RotateCcw, X } from "lucide-react";
+import { AnimatePresence, motion } from "framer-motion";
+import { Menu, PanelLeftOpen, RotateCcw } from "lucide-react";
 import { PORTFOLIO_DATA } from "@/data/portfolio";
 import type { ChatMessageItem, ChatStreamEvent } from "@/types/portfolio";
+import { Button } from "@/components/ui/button";
+import {
+  Sheet,
+  SheetContent,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/ui/sheet";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 import {
   ProfileSidebar,
   type ProviderStatusInfo,
@@ -11,11 +24,14 @@ import {
 import { ThemeToggle } from "@/components/layout/ThemeToggle";
 import { ChatCanvas } from "@/components/chat/ChatCanvas";
 
+const SIDEBAR_WIDTH = 316;
+
 export function PortfolioShell() {
   const [messages, setMessages] = useState<ChatMessageItem[]>([]);
   const [input, setInput] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [desktopSidebarOpen, setDesktopSidebarOpen] = useState(true);
   const [providerStatus, setProviderStatus] =
     useState<ProviderStatusInfo | null>(null);
 
@@ -28,6 +44,18 @@ export function PortfolioShell() {
         if (data) setProviderStatus(data);
       })
       .catch(() => {});
+  }, []);
+
+  // Keyboard shortcut: Cmd+B / Ctrl+B toggles desktop sidebar
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "b") {
+        e.preventDefault();
+        setDesktopSidebarOpen((prev) => !prev);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
   }, []);
 
   const handleStop = useCallback(() => {
@@ -186,7 +214,7 @@ export function PortfolioShell() {
                 ? {
                     ...m,
                     isStreaming: false,
-                    error: "Koneksi terputus. Silakan coba kirim ulang.",
+                    error: "Koneksi terputus. Silakan kirim ulang pesan.",
                   }
                 : m
             )
@@ -208,63 +236,139 @@ export function PortfolioShell() {
   const { profile } = PORTFOLIO_DATA;
 
   return (
-    <div className="flex h-dvh w-full overflow-hidden bg-zinc-50 text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100">
-      {/* Desktop Left Sidebar */}
-      <aside className="hidden w-[320px] shrink-0 border-r border-zinc-200/80 bg-white lg:block xl:w-[340px] dark:border-zinc-800/80 dark:bg-zinc-950">
-        <ProfileSidebar
-          onQuickAsk={(prompt) => sendMessage(prompt)}
-          onResetChat={handleReset}
-          hasMessages={messages.length > 0}
-          isLoading={isLoading}
-          providerStatus={providerStatus}
-        />
-      </aside>
-
-      {/* Mobile Slide-Over Drawer */}
-      {mobileMenuOpen && (
-        <div className="fixed inset-0 z-50 flex lg:hidden">
-          <div
-            className="fixed inset-0 bg-zinc-950/50 backdrop-blur-xs"
-            onClick={() => setMobileMenuOpen(false)}
+    <div className="flex h-dvh w-full overflow-hidden bg-background text-foreground">
+      {/* Desktop Collapsible Sidebar */}
+      <motion.aside
+        initial={false}
+        animate={{
+          width: desktopSidebarOpen ? SIDEBAR_WIDTH : 0,
+          opacity: desktopSidebarOpen ? 1 : 0,
+        }}
+        transition={{ type: "spring", stiffness: 320, damping: 34 }}
+        aria-hidden={!desktopSidebarOpen}
+        inert={!desktopSidebarOpen}
+        className={`hidden shrink-0 overflow-hidden border-r border-sidebar-border bg-sidebar lg:block ${
+          desktopSidebarOpen ? "visible" : "invisible pointer-events-none"
+        }`}
+      >
+        <div style={{ width: SIDEBAR_WIDTH }} className="h-full">
+          <ProfileSidebar
+            onQuickAsk={(prompt) => sendMessage(prompt)}
+            onResetChat={handleReset}
+            onCollapseDesktop={() => setDesktopSidebarOpen(false)}
+            hasMessages={messages.length > 0}
+            isLoading={isLoading}
+            providerStatus={providerStatus}
           />
-          <div className="relative z-10 flex h-full w-[300px] max-w-[85vw] flex-col bg-white shadow-xl dark:bg-zinc-950">
-            <button
-              type="button"
-              onClick={() => setMobileMenuOpen(false)}
-              aria-label="Tutup menu"
-              className="absolute right-3 top-3 z-20 inline-flex h-8 w-8 items-center justify-center rounded-lg border border-zinc-200 bg-white text-zinc-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300"
-            >
-              <X className="h-4 w-4" />
-            </button>
-            <ProfileSidebar
-              onQuickAsk={(prompt) => sendMessage(prompt)}
-              onResetChat={handleReset}
-              hasMessages={messages.length > 0}
-              isLoading={isLoading}
-              providerStatus={providerStatus}
-            />
-          </div>
         </div>
-      )}
+      </motion.aside>
 
-      {/* Right Main Chat Area */}
-      <main className="flex min-w-0 flex-1 flex-col">
-        {/* Mobile Compact Header */}
-        <header className="flex items-center justify-between border-b border-zinc-200/80 bg-white/90 px-4 py-3 backdrop-blur-md lg:hidden dark:border-zinc-800/80 dark:bg-zinc-950/90">
-          <div className="flex items-center gap-2.5">
-            <button
-              type="button"
-              onClick={() => setMobileMenuOpen(true)}
-              aria-label="Buka profil & menu"
-              className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-zinc-200 bg-white text-zinc-700 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300"
+      {/* Main Chat Canvas Column */}
+      <main className="relative flex min-w-0 flex-1 flex-col">
+        {/* Desktop Floating Top Bar when Sidebar is Collapsed */}
+        <AnimatePresence>
+          {!desktopSidebarOpen && (
+            <motion.header
+              initial={{ opacity: 0, y: -8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+              className="hidden items-center justify-between border-b border-border/80 bg-background/85 px-5 py-2.5 backdrop-blur-md lg:flex"
             >
-              <Menu className="h-4 w-4" />
-            </button>
+              <div className="flex items-center gap-3">
+                <Tooltip>
+                  <TooltipTrigger
+                    render={
+                      <Button
+                        type="button"
+                        variant="outline"
+                        size="icon"
+                        onClick={() => setDesktopSidebarOpen(true)}
+                        aria-label="Buka sidebar"
+                      />
+                    }
+                  >
+                    <PanelLeftOpen className="size-4" />
+                  </TooltipTrigger>
+                  <TooltipContent side="bottom">
+                    Buka sidebar (⌘B)
+                  </TooltipContent>
+                </Tooltip>
+
+                <div className="flex items-center gap-2.5">
+                  <div className="flex size-7 items-center justify-center rounded-lg bg-primary font-mono text-[11px] font-bold text-primary-foreground">
+                    {profile.initials}
+                  </div>
+                  <div className="leading-tight">
+                    <span className="text-sm font-semibold text-foreground">
+                      {profile.name}
+                    </span>
+                    <span className="ml-2 text-xs text-muted-foreground">
+                      {profile.role}
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-2">
+                {messages.length > 0 && (
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="sm"
+                    onClick={handleReset}
+                    disabled={isLoading}
+                  >
+                    <RotateCcw className="size-3.5" />
+                    <span>Chat baru</span>
+                  </Button>
+                )}
+                <ThemeToggle />
+              </div>
+            </motion.header>
+          )}
+        </AnimatePresence>
+
+        {/* Mobile Compact Header + shadcn Sheet Drawer */}
+        <header className="flex items-center justify-between border-b border-border/80 bg-background/90 px-4 py-3 backdrop-blur-md lg:hidden">
+          <div className="flex items-center gap-2.5">
+            <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
+              <SheetTrigger
+                render={
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="icon"
+                    aria-label="Buka profil dan menu"
+                  />
+                }
+              >
+                <Menu className="size-4" />
+              </SheetTrigger>
+              <SheetContent
+                side="left"
+                showCloseButton={false}
+                className="w-[304px] p-0 sm:max-w-[304px]"
+              >
+                <SheetTitle className="sr-only">
+                  Profil {profile.name}
+                </SheetTitle>
+                <ProfileSidebar
+                  onQuickAsk={(prompt) => sendMessage(prompt)}
+                  onResetChat={handleReset}
+                  onCloseMobile={() => setMobileMenuOpen(false)}
+                  hasMessages={messages.length > 0}
+                  isLoading={isLoading}
+                  providerStatus={providerStatus}
+                />
+              </SheetContent>
+            </Sheet>
+
             <div>
-              <div className="text-sm font-bold leading-tight text-zinc-900 dark:text-zinc-50">
+              <div className="text-sm font-semibold leading-tight text-foreground">
                 {profile.name}
               </div>
-              <div className="text-[11px] text-zinc-500 dark:text-zinc-400">
+              <div className="text-xs text-muted-foreground">
                 {profile.role}
               </div>
             </div>
@@ -272,14 +376,15 @@ export function PortfolioShell() {
 
           <div className="flex items-center gap-1.5">
             {messages.length > 0 && (
-              <button
+              <Button
                 type="button"
+                variant="outline"
+                size="icon"
                 onClick={handleReset}
                 aria-label="Reset chat"
-                className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-zinc-200 bg-white text-zinc-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400"
               >
-                <RotateCcw className="h-3.5 w-3.5" />
-              </button>
+                <RotateCcw className="size-3.5" />
+              </Button>
             )}
             <ThemeToggle />
           </div>

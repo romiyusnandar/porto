@@ -11,6 +11,7 @@ import {
   MapPin,
 } from "lucide-react";
 import type { ContactInfo } from "@/types/portfolio";
+import { Button } from "@/components/ui/button";
 
 interface ContactCardProps {
   title: string;
@@ -32,25 +33,25 @@ export function ContactCard({ title, contact }: ContactCardProps) {
 
   return (
     <div className="space-y-3">
-      <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
-        <Mail className="h-3.5 w-3.5" />
-        <span>{title}</span>
+      <div className="flex items-center gap-2 text-xs font-medium text-muted-foreground">
+        <Mail className="size-3.5 text-primary" />
+        <span className="text-foreground">{title}</span>
       </div>
 
-      <div className="rounded-xl border border-zinc-200/90 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900/70">
+      <div className="rounded-xl border border-border bg-card p-4">
         <div className="flex flex-wrap items-start justify-between gap-3">
-          <div className="space-y-1">
-            <div className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-2.5 py-0.5 text-[11px] font-medium text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-300">
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+          <div className="space-y-1.5">
+            <div className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-2.5 py-0.5 text-[11px] font-medium text-emerald-700 dark:text-emerald-300">
+              <span className="size-1.5 rounded-full bg-emerald-500" />
               {contact.availability}
             </div>
-            <div className="flex flex-wrap items-center gap-3 pt-1 text-xs text-zinc-500 dark:text-zinc-400">
+            <div className="flex flex-wrap items-center gap-3 text-xs text-muted-foreground">
               <span className="inline-flex items-center gap-1">
-                <MapPin className="h-3.5 w-3.5" />
+                <MapPin className="size-3.5" />
                 {contact.location}
               </span>
               <span className="inline-flex items-center gap-1">
-                <Clock className="h-3.5 w-3.5" />
+                <Clock className="size-3.5" />
                 {contact.responseTime}
               </span>
             </div>
@@ -59,35 +60,36 @@ export function ContactCard({ title, contact }: ContactCardProps) {
           <a
             href={contact.cvUrl}
             download={contact.cvFilename}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-zinc-900 px-3 py-2 text-xs font-medium text-white transition-colors hover:bg-zinc-700 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-zinc-200"
+            className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-primary px-3 text-xs font-medium text-primary-foreground transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
-            <Download className="h-3.5 w-3.5" />
-            <span>Download CV</span>
+            <Download className="size-3.5" />
+            <span>Unduh CV</span>
           </a>
         </div>
 
         {/* Email Copy Row */}
-        <div className="mt-4 flex items-center justify-between gap-2 rounded-lg border border-zinc-200 bg-zinc-50 px-3 py-2 dark:border-zinc-800 dark:bg-zinc-950/60">
-          <div className="min-w-0 truncate font-mono text-xs text-zinc-800 dark:text-zinc-200">
+        <div className="mt-4 flex items-center justify-between gap-2 rounded-lg border border-border bg-background px-3 py-2">
+          <div className="min-w-0 truncate font-mono text-xs text-foreground">
             {contact.email}
           </div>
-          <button
+          <Button
             type="button"
+            variant="outline"
+            size="xs"
             onClick={handleCopyEmail}
-            className="inline-flex shrink-0 items-center gap-1 rounded-md border border-zinc-200 bg-white px-2 py-1 text-[11px] font-medium text-zinc-700 transition-colors hover:bg-zinc-100 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-200 dark:hover:bg-zinc-700"
           >
             {copied ? (
               <>
-                <Check className="h-3 w-3 text-emerald-500" />
+                <Check className="size-3 text-emerald-500" />
                 <span>Tersalin</span>
               </>
             ) : (
               <>
-                <Copy className="h-3 w-3" />
-                <span>Copy</span>
+                <Copy className="size-3" />
+                <span>Salin email</span>
               </>
             )}
-          </button>
+          </Button>
         </div>
 
         {/* Social Links */}
@@ -98,14 +100,13 @@ export function ContactCard({ title, contact }: ContactCardProps) {
               href={social.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-200 px-3 py-1.5 text-xs font-medium text-zinc-700 transition-colors hover:border-zinc-300 hover:bg-zinc-50 dark:border-zinc-800 dark:text-zinc-300 dark:hover:border-zinc-700 dark:hover:bg-zinc-800"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-background px-3 py-1.5 text-xs font-medium text-foreground transition-colors hover:border-primary/40 hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               <span>{social.label}</span>
-              <span className="text-zinc-400 dark:text-zinc-500">·</span>
-              <span className="font-mono text-[11px] text-zinc-500 dark:text-zinc-400">
+              <span className="font-mono text-[11px] text-muted-foreground">
                 {social.handle}
               </span>
-              <ArrowUpRight className="h-3 w-3 text-zinc-400" />
+              <ArrowUpRight className="size-3 text-muted-foreground" />
             </a>
           ))}
         </div>

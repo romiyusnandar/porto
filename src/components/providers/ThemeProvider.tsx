@@ -1,7 +1,9 @@
 "use client";
 
+import { MotionConfig } from "framer-motion";
 import { ThemeProvider as NextThemesProvider } from "next-themes";
 import type { ReactNode } from "react";
+import { TooltipProvider } from "@/components/ui/tooltip";
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
   return (
@@ -11,7 +13,9 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
       enableSystem
       disableTransitionOnChange
     >
-      {children}
+      <MotionConfig reducedMotion="user">
+        <TooltipProvider delay={200}>{children}</TooltipProvider>
+      </MotionConfig>
     </NextThemesProvider>
   );
 }

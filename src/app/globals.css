@@ -1,21 +1,126 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme inline {
   --font-sans: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-heading: var(--font-sans);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
 }
 
-html,
-body {
-  height: 100%;
+:root {
+  --background: #f7f8fa;
+  --foreground: #10141c;
+  --card: #ffffff;
+  --card-foreground: #10141c;
+  --popover: #ffffff;
+  --popover-foreground: #10141c;
+  --primary: #1d4ed8;
+  --primary-foreground: #f8fafc;
+  --secondary: #eef1f6;
+  --secondary-foreground: #1e293b;
+  --muted: #eef1f6;
+  --muted-foreground: #556070;
+  --accent: #e8eefc;
+  --accent-foreground: #1e3a8a;
+  --destructive: #dc2626;
+  --border: #e2e6ee;
+  --input: #d7dde8;
+  --ring: #1d4ed8;
+  --radius: 0.75rem;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #10141c;
+  --sidebar-primary: #1d4ed8;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #f1f4f9;
+  --sidebar-accent-foreground: #10141c;
+  --sidebar-border: #e2e6ee;
+  --sidebar-ring: #1d4ed8;
 }
 
-body {
-  font-family: var(--font-sans);
+.dark {
+  --background: #0c0f14;
+  --foreground: #f1f5f9;
+  --card: #121720;
+  --card-foreground: #f1f5f9;
+  --popover: #121720;
+  --popover-foreground: #f1f5f9;
+  --primary: #2563eb;
+  --primary-foreground: #f8fafc;
+  --secondary: #1a212e;
+  --secondary-foreground: #e2e8f0;
+  --muted: #171d28;
+  --muted-foreground: #94a3b8;
+  --accent: #172540;
+  --accent-foreground: #bfdbfe;
+  --destructive: #ef4444;
+  --border: #202938;
+  --input: #263143;
+  --ring: #60a5fa;
+  --sidebar: #10141c;
+  --sidebar-foreground: #f1f5f9;
+  --sidebar-primary: #3b82f6;
+  --sidebar-primary-foreground: #07101f;
+  --sidebar-accent: #18202c;
+  --sidebar-accent-foreground: #f8fafc;
+  --sidebar-border: #1e2736;
+  --sidebar-ring: #60a5fa;
 }
 
-/* Subtle custom scrollbar */
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html,
+  body {
+    height: 100%;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+    caret-color: var(--primary);
+  }
+
+  ::selection {
+    background-color: color-mix(in srgb, var(--primary) 20%, transparent);
+    color: var(--foreground);
+  }
+}
+
+/* Custom subtle scrollbars */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -26,10 +131,10 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(113, 113, 122, 0.28);
+  background: color-mix(in srgb, var(--muted-foreground) 26%, transparent);
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(113, 113, 122, 0.45);
+  background: color-mix(in srgb, var(--muted-foreground) 44%, transparent);
 }
