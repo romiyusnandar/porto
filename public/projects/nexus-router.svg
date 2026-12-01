@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" fill="none">
+  <rect width="640" height="360" rx="16" fill="#0B1220"/>
+  <defs>
+    <linearGradient id="g1" x1="0" y1="0" x2="640" y2="360" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0EA5E9" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#6366F1" stop-opacity="0.1"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="360" rx="16" fill="url(#g1)"/>
+  <g stroke="#38BDF8" stroke-opacity="0.22" stroke-width="1">
+    <path d="M0 90H640M0 180H640M0 270H640M160 0V360M320 0V360M480 0V360"/>
+  </g>
+  <rect x="64" y="138" width="144" height="84" rx="14" fill="#111C33" stroke="#38BDF8" stroke-width="1.5"/>
+  <text x="136" y="176" text-anchor="middle" fill="#E0F2FE" font-family="system-ui, sans-serif" font-size="14" font-weight="600">Router API</text>
+  <text x="136" y="198" text-anchor="middle" fill="#7DD3FC" font-family="monospace" font-size="11">auto-fallback</text>
+  <path d="M208 180H292M292 180L352 104M292 180H352M292 180L352 256" stroke="#38BDF8" stroke-width="2" stroke-linecap="round"/>
+  <rect x="352" y="72" width="212" height="60" rx="12" fill="#0F172A" stroke="#22C55E" stroke-width="1.5"/>
+  <circle cx="378" cy="102" r="5" fill="#22C55E"/>
+  <text x="396" y="99" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="13" font-weight="600">Groq · Llama 3.3</text>
+  <text x="396" y="117" fill="#94A3B8" font-family="monospace" font-size="11">Primary · 140ms</text>
+  <rect x="352" y="150" width="212" height="60" rx="12" fill="#0F172A" stroke="#38BDF8" stroke-width="1.2"/>
+  <circle cx="378" cy="180" r="5" fill="#38BDF8"/>
+  <text x="396" y="177" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="13" font-weight="600">Gemini 2.5 Flash</text>
+  <text x="396" y="195" fill="#94A3B8" font-family="monospace" font-size="11">Fallback #1 · Ready</text>
+  <rect x="352" y="228" width="212" height="60" rx="12" fill="#0F172A" stroke="#818CF8" stroke-width="1.2"/>
+  <circle cx="378" cy="258" r="5" fill="#818CF8"/>
+  <text x="396" y="255" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="13" font-weight="600">OpenRouter / Custom</text>
+  <text x="396" y="273" fill="#94A3B8" font-family="monospace" font-size="11">Fallback #2 · Ready</text>
+</svg>

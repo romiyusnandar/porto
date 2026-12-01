@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" fill="none">
+  <rect width="640" height="360" rx="16" fill="#18181B"/>
+  <rect x="52" y="48" width="256" height="122" rx="14" fill="#27272A" stroke="#3F3F46"/>
+  <text x="74" y="84" fill="#FAFAFA" font-family="system-ui, sans-serif" font-size="14" font-weight="600">Velox Components</text>
+  <rect x="74" y="106" width="96" height="34" rx="8" fill="#FAFAFA"/>
+  <text x="122" y="128" text-anchor="middle" fill="#18181B" font-family="system-ui, sans-serif" font-size="12" font-weight="600">Primary</text>
+  <rect x="182" y="106" width="96" height="34" rx="8" fill="#18181B" stroke="#52525B"/>
+  <text x="230" y="128" text-anchor="middle" fill="#E4E4E7" font-family="system-ui, sans-serif" font-size="12" font-weight="500">Outline</text>
+  <rect x="332" y="48" width="256" height="122" rx="14" fill="#27272A" stroke="#3F3F46"/>
+  <text x="354" y="84" fill="#FAFAFA" font-family="system-ui, sans-serif" font-size="14" font-weight="600">A11y Score</text>
+  <text x="354" y="138" fill="#4ADE80" font-family="system-ui, sans-serif" font-size="38" font-weight="700">100</text>
+  <text x="428" y="138" fill="#A1A1AA" font-family="monospace" font-size="13">/ 100 WCAG AA</text>
+  <rect x="52" y="192" width="536" height="120" rx="14" fill="#27272A" stroke="#3F3F46"/>
+  <text x="76" y="232" fill="#A1A1AA" font-family="monospace" font-size="13">&lt;DataTable virtualized keyboardNav theme="system" /&gt;</text>
+  <rect x="76" y="254" width="488" height="12" rx="4" fill="#3F3F46"/>
+  <rect x="76" y="276" width="360" height="12" rx="4" fill="#3F3F46"/>
+</svg>
