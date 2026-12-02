@@ -124,20 +124,23 @@ export function ProfileSidebar({
   const { profile } = PORTFOLIO_DATA;
 
   return (
-    <div className="flex h-full flex-col justify-between overflow-y-auto bg-sidebar p-5 text-sidebar-foreground">
+    <div className="flex h-full flex-col justify-between overflow-x-hidden overflow-y-auto bg-sidebar p-5 text-sidebar-foreground">
       <div className="space-y-5">
         {/* Identity Header */}
         <div className="space-y-3.5">
           <div className="flex items-start justify-between gap-2">
-            <div className="flex items-center gap-3">
+            <div className="flex min-w-0 flex-1 items-center gap-3">
               <div className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-primary font-mono text-sm font-bold tracking-tight text-primary-foreground shadow-xs">
                 {profile.initials}
               </div>
-              <div className="min-w-0">
+              <div className="min-w-0 flex-1">
                 <h1 className="truncate text-[15px] font-semibold tracking-tight text-foreground">
                   {profile.name}
                 </h1>
-                <p className="truncate text-xs text-muted-foreground">
+                <p
+                  title={profile.role}
+                  className="truncate text-xs text-muted-foreground"
+                >
                   {profile.role}
                 </p>
               </div>
@@ -275,8 +278,8 @@ export function ProfileSidebar({
         </div>
 
         {/* Socials & CV */}
-        <div className="flex items-center justify-between gap-2">
-          <div className="flex items-center gap-1.5">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex flex-wrap items-center gap-1.5">
             {profile.socials.map((social) => (
               <Tooltip key={social.label}>
                 <TooltipTrigger

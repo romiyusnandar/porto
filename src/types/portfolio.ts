@@ -27,7 +27,16 @@ export interface Project {
   tagline: string;
   description: string;
   thumbnail: string;
-  category: "Full-Stack" | "AI & Agents" | "Frontend" | "Backend" | "Open Source";
+  category:
+    | "Website"
+    | "Full-Stack"
+    | "AI & Agents"
+    | "Frontend"
+    | "Backend"
+    | "Custom Kernel"
+    | "Custom Recovery"
+    | "Tooling"
+    | "Open Source";
   year: string;
   featured: boolean;
   stack: string[];
