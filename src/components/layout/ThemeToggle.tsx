@@ -21,9 +21,7 @@ export function ThemeToggle() {
   );
 
   if (!mounted) {
-    return (
-      <div className="size-8 rounded-lg border border-border bg-background" />
-    );
+    return <div className="size-8 rounded-lg" />;
   }
 
   const isDark = resolvedTheme === "dark";
@@ -34,10 +32,11 @@ export function ThemeToggle() {
         render={
           <Button
             type="button"
-            variant="outline"
+            variant="ghost"
             size="icon"
             onClick={() => setTheme(isDark ? "light" : "dark")}
             aria-label={isDark ? "Ganti ke mode terang" : "Ganti ke mode gelap"}
+            className="text-muted-foreground hover:text-foreground"
           />
         }
       >

@@ -12,8 +12,7 @@ import {
   Mail,
   MapPin,
   PanelLeftClose,
-  RotateCcw,
-  Sparkles,
+  SquarePen,
   X,
 } from "lucide-react";
 import { PORTFOLIO_DATA } from "@/data/portfolio";
@@ -124,114 +123,111 @@ export function ProfileSidebar({
   const { profile } = PORTFOLIO_DATA;
 
   return (
-    <div className="flex h-full flex-col justify-between overflow-x-hidden overflow-y-auto bg-sidebar p-5 text-sidebar-foreground">
-      <div className="space-y-5">
-        {/* Identity Header */}
-        <div className="space-y-3.5">
-          <div className="flex items-start justify-between gap-2">
-            <div className="flex min-w-0 flex-1 items-center gap-3">
-              <div className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-primary font-mono text-sm font-bold tracking-tight text-primary-foreground shadow-xs">
-                {profile.initials}
-              </div>
-              <div className="min-w-0 flex-1">
-                <h1 className="truncate text-[15px] font-semibold tracking-tight text-foreground">
-                  {profile.name}
-                </h1>
-                <p
-                  title={profile.role}
-                  className="truncate text-xs text-muted-foreground"
+    <div className="flex h-full flex-col justify-between overflow-x-hidden overflow-y-auto bg-sidebar px-3.5 py-3 text-sidebar-foreground">
+      <div className="space-y-4">
+        {/* Ollama-style Top Icon Controls */}
+        <div className="flex items-center justify-between gap-1">
+          <div className="flex items-center gap-1">
+            {onCollapseDesktop && (
+              <Tooltip>
+                <TooltipTrigger
+                  render={
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      size="icon"
+                      onClick={onCollapseDesktop}
+                      aria-label="Tutup sidebar"
+                      className="hidden text-muted-foreground hover:text-foreground lg:inline-flex"
+                    />
+                  }
                 >
-                  {profile.role}
-                </p>
-              </div>
-            </div>
-
-            <div className="flex shrink-0 items-center gap-1.5">
-              <ThemeToggle />
-              {onCollapseDesktop && (
-                <Tooltip>
-                  <TooltipTrigger
-                    render={
-                      <Button
-                        type="button"
-                        variant="outline"
-                        size="icon"
-                        onClick={onCollapseDesktop}
-                        aria-label="Tutup sidebar"
-                        className="hidden lg:inline-flex"
-                      />
-                    }
-                  >
-                    <PanelLeftClose className="size-4" />
-                  </TooltipTrigger>
-                  <TooltipContent side="right">
-                    Tutup sidebar (⌘B)
-                  </TooltipContent>
-                </Tooltip>
-              )}
-              {onCloseMobile && (
-                <Button
-                  type="button"
-                  variant="outline"
-                  size="icon"
-                  onClick={onCloseMobile}
-                  aria-label="Tutup menu profil"
-                  className="lg:hidden"
-                >
-                  <X className="size-4" />
-                </Button>
-              )}
-            </div>
-          </div>
-
-          {profile.isAvailable && (
-            <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-2.5 py-1 text-[11px] font-medium text-emerald-700 dark:text-emerald-300">
-              <span className="relative flex size-2">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-                <span className="relative inline-flex size-2 rounded-full bg-emerald-500" />
-              </span>
-              <span>{profile.availability}</span>
-            </div>
-          )}
-
-          <p className="text-[13px] leading-relaxed text-muted-foreground">
-            {profile.bio}
-          </p>
-
-          <div className="flex items-center gap-3 text-xs text-muted-foreground tabular-nums">
-            <span className="inline-flex items-center gap-1.5">
-              <MapPin className="size-3.5 shrink-0" />
-              {profile.location}
-            </span>
-            <span className="text-border">/</span>
-            <span>{profile.yearsOfExperience}+ tahun</span>
-          </div>
-        </div>
-
-        <Separator />
-
-        {/* Quick-Ask Navigation */}
-        <div className="space-y-2">
-          <div className="flex items-center justify-between px-1">
-            <span className="text-xs font-medium text-muted-foreground">
-              Topik cepat
-            </span>
-            {hasMessages && (
+                  <PanelLeftClose className="size-4" />
+                </TooltipTrigger>
+                <TooltipContent side="bottom">Tutup sidebar (⌘B)</TooltipContent>
+              </Tooltip>
+            )}
+            {onCloseMobile && (
               <Button
                 type="button"
                 variant="ghost"
-                size="xs"
-                onClick={onResetChat}
-                disabled={isLoading}
-                className="text-muted-foreground hover:text-foreground"
+                size="icon"
+                onClick={onCloseMobile}
+                aria-label="Tutup menu profil"
+                className="text-muted-foreground hover:text-foreground lg:hidden"
               >
-                <RotateCcw className="size-3" />
-                <span>Reset chat</span>
+                <X className="size-4" />
               </Button>
             )}
+            <ThemeToggle />
           </div>
 
-          <nav aria-label="Pertanyaan cepat portofolio" className="space-y-1">
+          <Tooltip>
+            <TooltipTrigger
+              render={
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="icon"
+                  onClick={onResetChat}
+                  disabled={!hasMessages || isLoading}
+                  aria-label="Chat baru"
+                  className="text-muted-foreground hover:text-foreground"
+                />
+              }
+            >
+              <SquarePen className="size-4" />
+            </TooltipTrigger>
+            <TooltipContent side="bottom">Chat baru</TooltipContent>
+          </Tooltip>
+        </div>
+
+        {/* Compact Identity Block */}
+        <div className="space-y-3 px-1.5">
+          <div className="flex min-w-0 items-center gap-2.5">
+            <div className="flex size-9 shrink-0 items-center justify-center rounded-full bg-foreground font-mono text-xs font-semibold text-background">
+              {profile.initials}
+            </div>
+            <div className="min-w-0 flex-1">
+              <h1 className="truncate text-sm font-semibold tracking-tight text-foreground">
+                {profile.name}
+              </h1>
+              <p
+                title={profile.role}
+                className="truncate text-xs text-muted-foreground"
+              >
+                {profile.role}
+              </p>
+            </div>
+          </div>
+
+          <p className="text-xs leading-relaxed text-muted-foreground">
+            {profile.bio}
+          </p>
+
+          <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[11px] text-muted-foreground tabular-nums">
+            <span className="inline-flex items-center gap-1">
+              <MapPin className="size-3 shrink-0" />
+              {profile.location}
+            </span>
+            {profile.isAvailable && (
+              <span className="inline-flex items-center gap-1.5 text-foreground/80">
+                <span className="size-1.5 rounded-full bg-emerald-500" />
+                Available
+              </span>
+            )}
+          </div>
+        </div>
+
+        <Separator className="opacity-70" />
+
+        {/* Quiet Ollama-style Navigation List */}
+        <div className="space-y-1">
+          <div className="px-2 pb-1 text-[11px] font-medium text-muted-foreground">
+            Eksplorasi
+          </div>
+
+          <nav aria-label="Pertanyaan cepat portofolio" className="space-y-0.5">
             {QUICK_ASK_ITEMS.map((item) => {
               const Icon = item.icon;
               return (
@@ -241,9 +237,9 @@ export function ProfileSidebar({
                   whileTap={{ scale: 0.985 }}
                   disabled={isLoading}
                   onClick={() => onQuickAsk(item.prompt)}
-                  className="group flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-left text-[13px] font-medium text-foreground/85 transition-colors hover:bg-sidebar-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50"
+                  className="group flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-[13px] text-foreground/85 transition-colors hover:bg-sidebar-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50"
                 >
-                  <Icon className="size-4 shrink-0 text-muted-foreground transition-colors group-hover:text-primary" />
+                  <Icon className="size-4 shrink-0 text-muted-foreground transition-colors group-hover:text-foreground" />
                   <span className="truncate">{item.label}</span>
                 </motion.button>
               );
@@ -252,34 +248,12 @@ export function ProfileSidebar({
         </div>
       </div>
 
-      {/* Sidebar Footer */}
-      <div className="mt-6 space-y-3 pt-4">
-        <Separator />
+      {/* Quiet Footer */}
+      <div className="mt-6 space-y-3 pt-3">
+        <Separator className="opacity-70" />
 
-        {/* AI Provider Status */}
-        <div className="flex items-center justify-between rounded-xl border border-border bg-background/70 px-3 py-2">
-          <div className="flex items-center gap-2 text-xs text-muted-foreground">
-            <Sparkles className="size-3.5 text-primary" />
-            <span>
-              {providerStatus
-                ? providerStatus.count > 0
-                  ? `${providerStatus.count} AI Provider aktif`
-                  : "Demo Mode (Lokal)"
-                : "AI Agent siap"}
-            </span>
-          </div>
-          <span
-            className={`size-2 rounded-full ${
-              providerStatus && providerStatus.count > 0
-                ? "bg-emerald-500"
-                : "bg-amber-400"
-            }`}
-          />
-        </div>
-
-        {/* Socials & CV */}
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex flex-wrap items-center gap-1.5">
+        <div className="flex flex-wrap items-center justify-between gap-2 px-1">
+          <div className="flex flex-wrap items-center gap-1">
             {profile.socials.map((social) => (
               <Tooltip key={social.label}>
                 <TooltipTrigger
@@ -289,7 +263,7 @@ export function ProfileSidebar({
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={social.label}
-                      className="inline-flex size-8 items-center justify-center rounded-lg border border-border bg-background text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                      className="inline-flex size-8 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-sidebar-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                     />
                   }
                 >
@@ -303,12 +277,27 @@ export function ProfileSidebar({
           <a
             href={profile.cvUrl}
             download={profile.cvFilename}
-            className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-primary px-3 text-xs font-medium text-primary-foreground transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="inline-flex h-8 items-center gap-1.5 rounded-full border border-border bg-background px-3 text-xs font-medium text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             <Download className="size-3.5" />
-            <span>Unduh CV</span>
+            <span>CV</span>
           </a>
         </div>
+
+        {providerStatus && (
+          <div className="px-2 text-[11px] text-muted-foreground tabular-nums">
+            <span className="inline-flex items-center gap-1.5">
+              <span
+                className={`size-1.5 rounded-full ${
+                  providerStatus.count > 0 ? "bg-emerald-500" : "bg-amber-400"
+                }`}
+              />
+              {providerStatus.count > 0
+                ? `${providerStatus.count} AI provider siap (auto-fallback)`
+                : "Demo mode (local fallback)"}
+            </span>
+          </div>
+        )}
       </div>
     </div>
   );

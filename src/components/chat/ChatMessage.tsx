@@ -3,7 +3,8 @@
 import { motion } from "framer-motion";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
-import { AlertCircle, Bot, Cpu, User } from "lucide-react";
+import { AlertCircle, Cpu } from "lucide-react";
+import { PORTFOLIO_DATA } from "@/data/portfolio";
 import type { ChatMessageItem } from "@/types/portfolio";
 import { ToolResultRenderer } from "@/components/cards/ToolResultRenderer";
 
@@ -19,16 +20,13 @@ export function ChatMessage({ message }: ChatMessageProps) {
   if (isUser) {
     return (
       <motion.div
-        initial={{ opacity: 0, y: 8 }}
+        initial={{ opacity: 0, y: 6 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.22, ease: EASE_OUT_EXPO }}
-        className="flex justify-end gap-2.5"
+        transition={{ duration: 0.2, ease: EASE_OUT_EXPO }}
+        className="flex justify-end"
       >
-        <div className="max-w-[85%] rounded-2xl rounded-tr-sm bg-primary px-4 py-2.5 text-sm leading-relaxed text-primary-foreground sm:max-w-[75%]">
+        <div className="max-w-[85%] rounded-3xl bg-secondary px-4 py-2.5 text-[15px] leading-relaxed text-foreground sm:max-w-[75%]">
           {message.content}
-        </div>
-        <div className="mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-full border border-border bg-card text-muted-foreground">
-          <User className="size-3.5" />
         </div>
       </motion.div>
     );
@@ -36,13 +34,13 @@ export function ChatMessage({ message }: ChatMessageProps) {
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 8 }}
+      initial={{ opacity: 0, y: 6 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.25, ease: EASE_OUT_EXPO }}
+      transition={{ duration: 0.24, ease: EASE_OUT_EXPO }}
       className="flex items-start gap-3"
     >
-      <div className="mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-full bg-primary/12 text-primary">
-        <Bot className="size-3.5" />
+      <div className="mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-full border border-border bg-card font-mono text-[10px] font-semibold text-foreground">
+        {PORTFOLIO_DATA.profile.initials}
       </div>
 
       <div className="min-w-0 flex-1 space-y-4">
@@ -68,11 +66,10 @@ export function ChatMessage({ message }: ChatMessageProps) {
             </ReactMarkdown>
           </div>
         ) : message.isStreaming ? (
-          <div className="inline-flex items-center gap-1.5 rounded-xl border border-border bg-card px-3.5 py-2 text-xs text-muted-foreground">
-            <span className="size-1.5 animate-bounce rounded-full bg-primary [animation-delay:-0.2s]" />
-            <span className="size-1.5 animate-bounce rounded-full bg-primary [animation-delay:-0.1s]" />
-            <span className="size-1.5 animate-bounce rounded-full bg-primary" />
-            <span className="ml-1">Menyiapkan jawaban...</span>
+          <div className="inline-flex items-center gap-1.5 py-1.5 text-xs text-muted-foreground">
+            <span className="size-1.5 animate-bounce rounded-full bg-foreground/60 [animation-delay:-0.2s]" />
+            <span className="size-1.5 animate-bounce rounded-full bg-foreground/60 [animation-delay:-0.1s]" />
+            <span className="size-1.5 animate-bounce rounded-full bg-foreground/60" />
           </div>
         ) : null}
 
@@ -81,13 +78,10 @@ export function ChatMessage({ message }: ChatMessageProps) {
           <div className="flex items-center gap-1.5 text-[11px] text-muted-foreground tabular-nums">
             <Cpu className="size-3" />
             <span>
-              Dijawab oleh{" "}
-              <strong className="font-medium text-foreground/80">
-                {message.meta.providerName}
-              </strong>
-              {!message.meta.isLocalFallback && ` (${message.meta.model})`}
+              {message.meta.providerName}
+              {!message.meta.isLocalFallback && ` · ${message.meta.model}`}
               {message.meta.fallbackCount > 0 &&
-                ` — fallback ×${message.meta.fallbackCount}`}
+                ` (fallback ×${message.meta.fallbackCount})`}
             </span>
           </div>
         )}

@@ -28,6 +28,7 @@ export interface Project {
   description: string;
   thumbnail: string;
   category:
+    | "App"
     | "Website"
     | "Full-Stack"
     | "AI & Agents"

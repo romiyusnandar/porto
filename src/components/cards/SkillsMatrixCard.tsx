@@ -9,7 +9,7 @@ interface SkillsMatrixCardProps {
 }
 
 const levelStyle: Record<string, string> = {
-  Core: "border-primary/30 bg-primary/10 text-primary dark:border-primary/35 dark:bg-primary/15 dark:text-blue-300",
+  Core: "border-foreground/20 bg-foreground text-background",
   Proficient: "border-border bg-secondary text-secondary-foreground",
   Familiar: "border-border bg-background text-muted-foreground",
 };

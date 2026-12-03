@@ -50,6 +50,23 @@ export const PORTFOLIO_DATA: PortfolioData = {
 
   projects: [
     {
+      id: "adskip",
+      title: "AdSkip",
+      tagline: "Otomatisasi skip iklan YouTube di Android",
+      description:
+        "Aplikasi Android yang memanfaatkan Accessibility Service untuk melakukan skip iklan YouTube secara otomatis.",
+      thumbnail: "/projects/adskip.webp",
+      category: "App",
+      year: "2026",
+      featured: true,
+      stack: ["Kotlin", "Jetpack Compose", "Android", "GitHub Actions"],
+      highlights: [
+        "Menggunakan Jetpack Compose untuk desain antarmuka modern",
+        "Otomatis build signed APK/app via CI/CD setiap kali membuat tag rilis baru",
+      ],
+      repoUrl: "https://github.com/romiyusnandar/AdSkip",
+    },
+    {
       id: "aniverse",
       title: "Aniverse",
       tagline: "Aplikasi web full-stack untuk streaming anime",
@@ -306,8 +323,8 @@ export const PORTFOLIO_DATA: PortfolioData = {
       },
       {
         label: "Telegram",
-        href: "https://t.me/romiyusna",
-        handle: "@romiyusna",
+        href: "https://t.me/asterisxx",
+        handle: "@asterisxx",
         icon: "globe",
       },
       {

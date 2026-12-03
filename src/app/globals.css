@@ -40,63 +40,64 @@
   --radius-2xl: calc(var(--radius) * 1.8);
 }
 
+/* Ollama-inspired Pure Quiet Monochrome Palette */
 :root {
-  --background: #f7f8fa;
-  --foreground: #10141c;
+  --background: #ffffff;
+  --foreground: #171717;
   --card: #ffffff;
-  --card-foreground: #10141c;
+  --card-foreground: #171717;
   --popover: #ffffff;
-  --popover-foreground: #10141c;
-  --primary: #1d4ed8;
-  --primary-foreground: #f8fafc;
-  --secondary: #eef1f6;
-  --secondary-foreground: #1e293b;
-  --muted: #eef1f6;
-  --muted-foreground: #556070;
-  --accent: #e8eefc;
-  --accent-foreground: #1e3a8a;
+  --popover-foreground: #171717;
+  --primary: #171717;
+  --primary-foreground: #fafafa;
+  --secondary: #f4f4f5;
+  --secondary-foreground: #171717;
+  --muted: #f5f5f5;
+  --muted-foreground: #666666;
+  --accent: #f0f0f0;
+  --accent-foreground: #171717;
   --destructive: #dc2626;
-  --border: #e2e6ee;
-  --input: #d7dde8;
-  --ring: #1d4ed8;
+  --border: #e5e5e5;
+  --input: #e5e5e5;
+  --ring: #525252;
   --radius: 0.75rem;
-  --sidebar: #ffffff;
-  --sidebar-foreground: #10141c;
-  --sidebar-primary: #1d4ed8;
-  --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #f1f4f9;
-  --sidebar-accent-foreground: #10141c;
-  --sidebar-border: #e2e6ee;
-  --sidebar-ring: #1d4ed8;
+  --sidebar: #f9f9f9;
+  --sidebar-foreground: #171717;
+  --sidebar-primary: #171717;
+  --sidebar-primary-foreground: #fafafa;
+  --sidebar-accent: #efefef;
+  --sidebar-accent-foreground: #171717;
+  --sidebar-border: #ebebeb;
+  --sidebar-ring: #525252;
 }
 
 .dark {
-  --background: #0c0f14;
-  --foreground: #f1f5f9;
-  --card: #121720;
-  --card-foreground: #f1f5f9;
-  --popover: #121720;
-  --popover-foreground: #f1f5f9;
-  --primary: #2563eb;
-  --primary-foreground: #f8fafc;
-  --secondary: #1a212e;
-  --secondary-foreground: #e2e8f0;
-  --muted: #171d28;
-  --muted-foreground: #94a3b8;
-  --accent: #172540;
-  --accent-foreground: #bfdbfe;
+  --background: #141414;
+  --foreground: #f2f2f2;
+  --card: #1c1c1c;
+  --card-foreground: #f2f2f2;
+  --popover: #1c1c1c;
+  --popover-foreground: #f2f2f2;
+  --primary: #f2f2f2;
+  --primary-foreground: #141414;
+  --secondary: #262626;
+  --secondary-foreground: #f2f2f2;
+  --muted: #212121;
+  --muted-foreground: #9b9b9b;
+  --accent: #262626;
+  --accent-foreground: #f2f2f2;
   --destructive: #ef4444;
-  --border: #202938;
-  --input: #263143;
-  --ring: #60a5fa;
-  --sidebar: #10141c;
-  --sidebar-foreground: #f1f5f9;
-  --sidebar-primary: #3b82f6;
-  --sidebar-primary-foreground: #07101f;
-  --sidebar-accent: #18202c;
-  --sidebar-accent-foreground: #f8fafc;
-  --sidebar-border: #1e2736;
-  --sidebar-ring: #60a5fa;
+  --border: #2a2a2a;
+  --input: #2e2e2e;
+  --ring: #a3a3a3;
+  --sidebar: #191919;
+  --sidebar-foreground: #f2f2f2;
+  --sidebar-primary: #f2f2f2;
+  --sidebar-primary-foreground: #141414;
+  --sidebar-accent: #242424;
+  --sidebar-accent-foreground: #f2f2f2;
+  --sidebar-border: #242424;
+  --sidebar-ring: #a3a3a3;
 }
 
 @layer base {
@@ -111,16 +112,16 @@
 
   body {
     @apply bg-background text-foreground font-sans;
-    caret-color: var(--primary);
+    caret-color: var(--foreground);
   }
 
   ::selection {
-    background-color: color-mix(in srgb, var(--primary) 20%, transparent);
+    background-color: color-mix(in srgb, var(--foreground) 16%, transparent);
     color: var(--foreground);
   }
 }
 
-/* Custom subtle scrollbars */
+/* Subtle scrollbar matching Ollama desktop aesthetic */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -131,10 +132,10 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: color-mix(in srgb, var(--muted-foreground) 26%, transparent);
+  background: color-mix(in srgb, var(--muted-foreground) 24%, transparent);
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: color-mix(in srgb, var(--muted-foreground) 44%, transparent);
+  background: color-mix(in srgb, var(--muted-foreground) 42%, transparent);
 }
