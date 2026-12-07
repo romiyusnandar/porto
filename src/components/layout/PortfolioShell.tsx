@@ -24,7 +24,7 @@ import {
 import { ThemeToggle } from "@/components/layout/ThemeToggle";
 import { ChatCanvas } from "@/components/chat/ChatCanvas";
 
-const SIDEBAR_WIDTH = 280;
+const SIDEBAR_WIDTH = 288;
 
 export function PortfolioShell() {
   const [messages, setMessages] = useState<ChatMessageItem[]>([]);
@@ -237,45 +237,50 @@ export function PortfolioShell() {
 
   return (
     <div className="flex h-dvh w-full overflow-hidden bg-background text-foreground">
-      {/* Desktop Collapsible Sidebar (Ollama-style) */}
+      {/* Desktop Floating Rounded Sidebar (llama.cpp b13041 inset card style) */}
       <motion.aside
         initial={false}
         animate={{
-          width: desktopSidebarOpen ? SIDEBAR_WIDTH : 0,
+          width: desktopSidebarOpen ? SIDEBAR_WIDTH + 12 : 0,
           opacity: desktopSidebarOpen ? 1 : 0,
         }}
         transition={{ type: "spring", stiffness: 340, damping: 36 }}
         aria-hidden={!desktopSidebarOpen}
         inert={!desktopSidebarOpen}
-        className={`hidden shrink-0 overflow-hidden border-r border-sidebar-border bg-sidebar lg:block ${
+        className={`hidden shrink-0 overflow-hidden lg:block ${
           desktopSidebarOpen ? "visible" : "invisible pointer-events-none"
         }`}
       >
-        <div style={{ width: SIDEBAR_WIDTH }} className="h-full">
-          <ProfileSidebar
-            onQuickAsk={(prompt) => sendMessage(prompt)}
-            onResetChat={handleReset}
-            onCollapseDesktop={() => setDesktopSidebarOpen(false)}
-            hasMessages={messages.length > 0}
-            isLoading={isLoading}
-            providerStatus={providerStatus}
-          />
+        <div
+          style={{ width: SIDEBAR_WIDTH + 12 }}
+          className="h-full py-2.5 pl-2.5 pr-0.5"
+        >
+          <div className="llama-surface h-full overflow-hidden rounded-2xl bg-sidebar">
+            <ProfileSidebar
+              onQuickAsk={(prompt) => sendMessage(prompt)}
+              onResetChat={handleReset}
+              onCollapseDesktop={() => setDesktopSidebarOpen(false)}
+              hasMessages={messages.length > 0}
+              isLoading={isLoading}
+              providerStatus={providerStatus}
+            />
+          </div>
         </div>
       </motion.aside>
 
       {/* Main Chat Canvas Column */}
       <main className="relative flex min-w-0 flex-1 flex-col">
-        {/* Desktop Minimal Floating Controls when Sidebar is Collapsed */}
+        {/* Desktop Floating Glass Corner Controls when Sidebar is Collapsed */}
         <AnimatePresence>
           {!desktopSidebarOpen && (
-            <motion.header
-              initial={{ opacity: 0, y: -6 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -6 }}
-              transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
-              className="hidden items-center justify-between px-4 py-3 lg:flex"
-            >
-              <div className="flex items-center gap-1.5">
+            <>
+              <motion.div
+                initial={{ opacity: 0, x: -8 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: -8 }}
+                transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
+                className="pointer-events-auto fixed left-4 top-3.5 z-30 hidden items-center gap-1 rounded-xl p-1 lg:flex llama-glass"
+              >
                 <Tooltip>
                   <TooltipTrigger
                     render={
@@ -285,7 +290,7 @@ export function PortfolioShell() {
                         size="icon"
                         onClick={() => setDesktopSidebarOpen(true)}
                         aria-label="Buka sidebar"
-                        className="text-muted-foreground hover:text-foreground"
+                        className="size-8 rounded-lg text-muted-foreground hover:text-foreground"
                       />
                     }
                   >
@@ -307,7 +312,7 @@ export function PortfolioShell() {
                           onClick={handleReset}
                           disabled={isLoading}
                           aria-label="Chat baru"
-                          className="text-muted-foreground hover:text-foreground"
+                          className="size-8 rounded-lg text-muted-foreground hover:text-foreground"
                         />
                       }
                     >
@@ -317,19 +322,27 @@ export function PortfolioShell() {
                   </Tooltip>
                 )}
 
-                <span className="ml-1.5 text-sm font-medium text-foreground">
+                <span className="px-2 text-xs font-medium text-foreground">
                   {profile.name}
                 </span>
-              </div>
+              </motion.div>
 
-              <ThemeToggle />
-            </motion.header>
+              <motion.div
+                initial={{ opacity: 0, x: 8 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: 8 }}
+                transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
+                className="pointer-events-auto fixed right-4 top-3.5 z-30 hidden rounded-xl p-1 lg:flex llama-glass"
+              >
+                <ThemeToggle />
+              </motion.div>
+            </>
           )}
         </AnimatePresence>
 
-        {/* Mobile Compact Header + shadcn Sheet Drawer */}
-        <header className="flex items-center justify-between border-b border-border/70 bg-background/95 px-3.5 py-2.5 backdrop-blur-md lg:hidden">
-          <div className="flex items-center gap-2">
+        {/* Mobile Compact Glass Header + shadcn Sheet Drawer */}
+        <header className="flex items-center justify-between px-3.5 py-2.5 lg:hidden">
+          <div className="llama-glass flex items-center gap-1 rounded-xl p-1">
             <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
               <SheetTrigger
                 render={
@@ -338,6 +351,7 @@ export function PortfolioShell() {
                     variant="ghost"
                     size="icon"
                     aria-label="Buka profil dan menu"
+                    className="size-8 rounded-lg"
                   />
                 }
               >
@@ -346,28 +360,30 @@ export function PortfolioShell() {
               <SheetContent
                 side="left"
                 showCloseButton={false}
-                className="w-[290px] p-0 sm:max-w-[290px]"
+                className="w-[292px] border-r-0 bg-transparent p-2.5 shadow-none sm:max-w-[292px]"
               >
                 <SheetTitle className="sr-only">
                   Profil {profile.name}
                 </SheetTitle>
-                <ProfileSidebar
-                  onQuickAsk={(prompt) => sendMessage(prompt)}
-                  onResetChat={handleReset}
-                  onCloseMobile={() => setMobileMenuOpen(false)}
-                  hasMessages={messages.length > 0}
-                  isLoading={isLoading}
-                  providerStatus={providerStatus}
-                />
+                <div className="llama-surface h-full overflow-hidden rounded-2xl bg-sidebar">
+                  <ProfileSidebar
+                    onQuickAsk={(prompt) => sendMessage(prompt)}
+                    onResetChat={handleReset}
+                    onCloseMobile={() => setMobileMenuOpen(false)}
+                    hasMessages={messages.length > 0}
+                    isLoading={isLoading}
+                    providerStatus={providerStatus}
+                  />
+                </div>
               </SheetContent>
             </Sheet>
 
-            <span className="text-sm font-semibold tracking-tight text-foreground">
+            <span className="px-2 text-xs font-semibold tracking-tight text-foreground">
               {profile.name}
             </span>
           </div>
 
-          <div className="flex items-center gap-1">
+          <div className="llama-glass flex items-center gap-1 rounded-xl p-1">
             {messages.length > 0 && (
               <Button
                 type="button"
@@ -375,6 +391,7 @@ export function PortfolioShell() {
                 size="icon"
                 onClick={handleReset}
                 aria-label="Chat baru"
+                className="size-8 rounded-lg"
               >
                 <SquarePen className="size-4" />
               </Button>

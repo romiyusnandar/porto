@@ -50,6 +50,31 @@ export const PORTFOLIO_DATA: PortfolioData = {
 
   projects: [
     {
+      id: "free-stream",
+      title: "FreeStream",
+      tagline: "Aplikasi streaming anime Android gratis tanpa iklan & tanpa login",
+      description:
+        "Aplikasi streaming anime Android berbasis Material 3 yang bersih dan modern, lengkap dengan video player terintegrasi, pustaka lokal (favorit & riwayat), serta pembaruan otomatis dari GitHub Releases.",
+      thumbnail: "/projects/free-stream.svg",
+      category: "App",
+      year: "2026",
+      featured: true,
+      stack: [
+        "Kotlin",
+        "Jetpack Compose",
+        "Material 3",
+        "Room",
+        "Retrofit",
+        "Coil 3",
+      ],
+      highlights: [
+        "Langsung nonton tanpa akun/login dengan beranda sinematik, pencarian cepat, dan filter status tayang",
+        "Video player terintegrasi dengan fullscreen landscape, pilihan server & kualitas (480p/720p), serta pemblokir redirect",
+        "Favorit & riwayat lokal menggunakan Room Database serta fitur auto-update dari GitHub Releases",
+      ],
+      repoUrl: "https://github.com/romiyusnandar/free_stream",
+    },
+    {
       id: "adskip",
       title: "AdSkip",
       tagline: "Otomatisasi skip iklan YouTube di Android",
@@ -171,12 +196,12 @@ export const PORTFOLIO_DATA: PortfolioData = {
     {
       id: "edu-itg",
       institution: "Institut Teknologi Garut",
-      degree: "Mahasiswa S1",
+      degree: "Sarjana Komputer (S.Kom)",
       field: "Teknik Informatika",
       period: "2022 – 2026",
       location: "Garut, Indonesia",
       highlights: [
-        "Sedang menempuh pendidikan tinggi di jurusan Teknik Informatika",
+        "Lulus dari program studi Teknik Informatika",
       ],
     },
     {

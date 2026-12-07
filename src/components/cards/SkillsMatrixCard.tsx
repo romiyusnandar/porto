@@ -42,7 +42,7 @@ export function SkillsMatrixCard({ title, categories }: SkillsMatrixCardProps) {
         {categories.map((cat) => (
           <div
             key={cat.id}
-            className="rounded-xl border border-border bg-card p-4"
+            className="llama-surface rounded-[20px] bg-card p-4"
           >
             <h4 className="text-sm font-semibold text-foreground">
               {cat.name}

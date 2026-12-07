@@ -38,7 +38,7 @@ export function ContactCard({ title, contact }: ContactCardProps) {
         <span className="text-foreground">{title}</span>
       </div>
 
-      <div className="rounded-xl border border-border bg-card p-4">
+      <div className="llama-surface rounded-[20px] bg-card p-4">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="space-y-1.5">
             <div className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-2.5 py-0.5 text-[11px] font-medium text-emerald-700 dark:text-emerald-300">

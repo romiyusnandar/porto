@@ -24,7 +24,7 @@ export function ExperienceTimelineCard({
         {experience.map((exp, index) => (
           <div
             key={exp.id}
-            className="relative rounded-xl border border-border bg-card p-4"
+            className="llama-surface relative rounded-[20px] bg-card p-4"
           >
             <span
               className={`absolute -left-[19px] top-5 size-2.5 rounded-full border-2 border-background ${

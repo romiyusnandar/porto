@@ -113,7 +113,7 @@ export function ChatCanvas({
             centered
           />
 
-          {/* Quiet Monochrome Pill Chips */}
+          {/* Tactile Pill Chips (llama.cpp key elevation) */}
           <div className="flex flex-wrap items-center justify-center gap-2">
             {QUICK_CHIPS.map((chip) => {
               const Icon = chip.icon;
@@ -123,7 +123,7 @@ export function ChatCanvas({
                   type="button"
                   whileTap={{ scale: 0.97 }}
                   onClick={() => onSend(chip.prompt)}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-border bg-background px-3.5 py-1.5 text-xs font-medium text-muted-foreground transition-colors hover:border-foreground/25 hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  className="llama-control inline-flex items-center gap-1.5 rounded-full bg-card px-3.5 py-1.5 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
                   <Icon className="size-3.5" />
                   <span>{chip.label}</span>

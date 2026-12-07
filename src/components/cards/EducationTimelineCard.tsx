@@ -24,7 +24,7 @@ export function EducationTimelineCard({
         {education.map((edu) => (
           <div
             key={edu.id}
-            className="relative rounded-xl border border-border bg-card p-4"
+            className="llama-surface relative rounded-[20px] bg-card p-4"
           >
             <span className="absolute -left-[19px] top-5 size-2.5 rounded-full border-2 border-background bg-primary" />
 

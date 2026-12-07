@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" fill="none">
+  <rect width="640" height="360" fill="#0E1117"/>
+  <defs>
+    <radialGradient id="fs-glow" cx="50%" cy="50%" r="55%">
+      <stop offset="0%" stop-color="#0A84FF" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#0E1117" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="fs-squircle">
+      <rect x="242" y="102" width="156" height="156" rx="36"/>
+    </clipPath>
+  </defs>
+  <rect width="640" height="360" fill="url(#fs-glow)"/>
+  <!-- Exact FreeStream Adaptive App Icon (108x108 scaled to 156x156) -->
+  <g clip-path="url(#fs-squircle)">
+    <g transform="translate(242, 102) scale(1.444444)">
+      <path fill="#0A84FF" d="M0,0h108v108h-108z"/>
+      <path fill="#FFFFFF" d="M43,35 L73,54 L43,73 Z"/>
+    </g>
+  </g>
+  <rect x="242" y="102" width="156" height="156" rx="36" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="1.5"/>
+</svg>

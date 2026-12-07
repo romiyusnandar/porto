@@ -35,7 +35,7 @@ export function CertificateGridCard({
           {certificates.map((cert) => (
             <div
               key={cert.id}
-              className="flex flex-col justify-between rounded-xl border border-border bg-card p-4 transition-colors hover:border-primary/35"
+              className="llama-surface flex flex-col justify-between rounded-[20px] bg-card p-4 transition-colors hover:bg-muted/30"
             >
               <div>
                 <div className="flex items-start justify-between gap-2">

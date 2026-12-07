@@ -49,7 +49,7 @@ export function ChatComposer({
 
   const providerLabel = providerStatus
     ? providerStatus.count > 0
-      ? `Auto-Fallback · ${providerStatus.providers[0]?.name ?? "AI"}`
+      ? `${providerStatus.providers[0]?.name ?? "AI"} · Auto-Fallback`
       : "Local Fallback"
     : "Portfolio AI";
 
@@ -60,11 +60,7 @@ export function ChatComposer({
 
   return (
     <div className="mx-auto w-full max-w-[740px]">
-      <div
-        className={`flex flex-col rounded-[26px] border border-border bg-secondary/45 px-4 pb-3 pt-3.5 transition-all focus-within:border-foreground/30 focus-within:bg-card focus-within:shadow-xs dark:bg-card ${
-          centered ? "shadow-xs" : ""
-        }`}
-      >
+      <div className="llama-sheet flex flex-col rounded-[20px] px-4 pb-3 pt-3.5 transition-shadow focus-within:ring-2 focus-within:ring-ring/40">
         <textarea
           ref={textareaRef}
           rows={centered ? 2 : 1}
@@ -76,16 +72,16 @@ export function ChatComposer({
           className="max-h-[160px] w-full resize-none bg-transparent text-[15px] leading-relaxed text-foreground placeholder:text-muted-foreground focus:outline-none"
         />
 
-        {/* Ollama-style Bottom Toolbar inside Composer */}
-        <div className="mt-2.5 flex items-center justify-between gap-2">
+        {/* llama.cpp Tactile Bottom Action Bar */}
+        <div className="mt-3 flex items-center justify-between gap-2">
           <Tooltip>
             <TooltipTrigger
               render={
-                <div className="inline-flex cursor-default items-center gap-1.5 rounded-full border border-border/80 bg-background/80 px-2.5 py-1 text-xs text-muted-foreground transition-colors hover:text-foreground" />
+                <div className="llama-control inline-flex cursor-default items-center gap-1.5 rounded-full bg-secondary/75 px-3 py-1 text-xs text-muted-foreground transition-colors hover:text-foreground" />
               }
             >
               <Cpu className="size-3.5" />
-              <span className="max-w-[180px] truncate font-medium">
+              <span className="max-w-[200px] truncate font-medium">
                 {providerLabel}
               </span>
             </TooltipTrigger>
@@ -99,7 +95,7 @@ export function ChatComposer({
               variant="default"
               onClick={onStop}
               aria-label="Hentikan jawaban"
-              className="size-8 rounded-full"
+              className="llama-primary-key size-8 rounded-full"
             >
               <Square className="size-3 fill-current" />
             </Button>
@@ -111,7 +107,7 @@ export function ChatComposer({
               onClick={onSubmit}
               disabled={!value.trim()}
               aria-label="Kirim pertanyaan"
-              className="size-8 rounded-full"
+              className="llama-primary-key size-8 rounded-full"
             >
               <ArrowUp className="size-4" />
             </Button>
